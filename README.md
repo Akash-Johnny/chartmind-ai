@@ -1,18 +1,20 @@
 # ChartMind AI
 
-An educational chart-literacy prototype. The current MVP provides a responsive chart workspace, local image preview, an illustrative sample chart, a guided chart-reading study guide, and browser-local study history.
-
-## Run locally
-Open `index.html` in a browser, or serve this folder with any static web server.
+An educational chart-literacy web app. The current version includes local image preview, a sample chart, and an AI-powered visual study report served through a secure Netlify Function.
 
 ## Deploy
-The repository is configured for Netlify static hosting. Connect this repository to the existing Netlify site and use the repository root as the publish directory.
+Connect this repository to Netlify. The production branch is `main`; Netlify publishes the `public` directory and discovers functions in `netlify/functions`.
 
-## Current limitations
-- Uploaded images are previewed locally and are **not** sent to an AI model.
-- The study guide is general educational content, not image-specific analysis.
-- No live market data, predictions, buy/sell signals, broker connections, or trade execution.
-- History is stored only in the current browser using localStorage.
+## Enable AI analysis
+In the Netlify project, add an environment variable named `OPENAI_API_KEY` with an API key that the site owner is authorized to use. Make sure its scope includes **Functions**, then trigger a new production deploy. The key is read only by the server function and is never placed in browser code.
 
-## Safety
-ChartMind AI is for learning chart concepts only. It does not provide personalized financial advice or predict market outcomes.
+## Current features
+- Upload PNG, JPG, or WEBP chart images (maximum 4 MB).
+- Image preview and illustrative sample chart.
+- AI-generated educational observations about visible chart details, structure, concepts, and uncertainty.
+- Browser-local list of recent study sessions.
+
+## Safety and limitations
+ChartMind AI is a chart-literacy tutor, not a financial decision tool. It does not provide buy/sell/hold recommendations, trading signals, forecasts, price targets, broker connections, or trade execution. AI can misread labels or visual patterns; always treat output as uncertain educational explanation, not financial advice.
+
+Images are sent to the AI service only after the user presses **Analyze image with AI**. ChartMind does not persist uploaded images on its own server.
